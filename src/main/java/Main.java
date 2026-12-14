@@ -20,10 +20,13 @@ class Main {
           System.out.print("Podaj imię studenta: ");
           String name = scanner.nextLine();
 
+          System.out.print("Podaj nazwisko studenta: ");
+          String surname = scanner.nextLine();
+
           System.out.print("Podaj wiek studenta: ");
           int age = Integer.parseInt(scanner.nextLine());
 
-          s.addStudent(new Student(name, age));
+          s.addStudent(new Student(name, surname, age));
           System.out.println("Dodano studenta.");
         } else if (choice.equals("2")) {
           var students = s.getStudents();
