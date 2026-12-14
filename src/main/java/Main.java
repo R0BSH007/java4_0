@@ -7,14 +7,36 @@ class Main {
       Service s = new Service();
       Scanner scanner = new Scanner(System.in);
 
-      System.out.print("Podaj imię studenta: ");
-      String name = scanner.nextLine();
+      while (true) {
+        System.out.println("\nWybierz opcję:");
+        System.out.println("1 - Dodaj nowego studenta");
+        System.out.println("2 - Wypisz wszystkich studentów");
+        System.out.println("0 - Wyjście");
+        System.out.print("Twój wybór: ");
 
-      System.out.print("Podaj wiek studenta: ");
-      int age = Integer.parseInt(scanner.nextLine());
+        String choice = scanner.nextLine();
 
-      s.addStudent(new Student(name, age));
-      System.out.println("Dodano studenta.");
+        if (choice.equals("1")) {
+          System.out.print("Podaj imię studenta: ");
+          String name = scanner.nextLine();
+
+          System.out.print("Podaj wiek studenta: ");
+          int age = Integer.parseInt(scanner.nextLine());
+
+          s.addStudent(new Student(name, age));
+          System.out.println("Dodano studenta.");
+        } else if (choice.equals("2")) {
+          var students = s.getStudents();
+          System.out.println("\nLista studentów:");
+          for (Student current : students) {
+            System.out.println(current.ToString());
+          }
+        } else if (choice.equals("0")) {
+          break;
+        } else {
+          System.out.println("Nieznana opcja.");
+        }
+      }
 
       scanner.close();
     } catch (IOException e) {
