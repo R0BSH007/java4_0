@@ -11,6 +11,7 @@ class Main {
         System.out.println("\nWybierz opcję:");
         System.out.println("1 - Dodaj nowego studenta");
         System.out.println("2 - Wypisz wszystkich studentów");
+        System.out.println("3 - Wyszukaj studenta po imieniu");
         System.out.println("0 - Wyjście");
         System.out.print("Twój wybór: ");
 
@@ -26,13 +27,26 @@ class Main {
           System.out.print("Podaj wiek studenta: ");
           int age = Integer.parseInt(scanner.nextLine());
 
-          s.addStudent(new Student(name, surname, age));
+          System.out.print("Podaj datę urodzenia (np. 2003-05-12): ");
+          String date = scanner.nextLine();
+
+          s.addStudent(new Student(name, surname, age, date));
           System.out.println("Dodano studenta.");
         } else if (choice.equals("2")) {
           var students = s.getStudents();
           System.out.println("\nLista studentów:");
           for (Student current : students) {
             System.out.println(current.ToString());
+          }
+        } else if (choice.equals("3")) {
+          System.out.print("Podaj imię szukanego studenta: ");
+          String searchName = scanner.nextLine();
+
+          Student found = s.findStudentByName(searchName);
+          if (found != null) {
+            System.out.println("Znaleziono: " + found.ToString());
+          } else {
+            System.out.println("Nie znaleziono studenta o takim imieniu.");
           }
         } else if (choice.equals("0")) {
           break;
