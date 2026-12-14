@@ -12,6 +12,7 @@ class Main {
         System.out.println("1 - Dodaj nowego studenta");
         System.out.println("2 - Wypisz wszystkich studentów");
         System.out.println("3 - Wyszukaj studenta po imieniu");
+        System.out.println("4 - Usuń studentaaa");
         System.out.println("0 - Wyjście");
         System.out.print("Twój wybór: ");
 
@@ -47,6 +48,18 @@ class Main {
             System.out.println("Znaleziono: " + found.ToString());
           } else {
             System.out.println("Nie znaleziono studenta o takim imieniu.");
+          }
+        } else if (choice.equals("4")) {
+          System.out.print("Podaj imię studenta do usunięcia: ");
+          String name = scanner.nextLine();
+
+          System.out.print("Podaj nazwisko studenta do usunięcia: ");
+          String surname = scanner.nextLine();
+
+          if (s.removeStudent(name, surname)) {
+            System.out.println("Usunięto studenta.");
+          } else {
+            System.out.println("Nie znaleziono studenta o podanym imieniu i nazwisku.");
           }
         } else if (choice.equals("0")) {
           break;

@@ -42,4 +42,24 @@ public class Service {
     }
     return null;
   }
+
+  public boolean removeStudent(String name, String surname) throws IOException {
+    var students = this.getStudents();
+    boolean removed = false;
+
+    var f = new FileWriter("db.txt", false);
+    var b = new BufferedWriter(f);
+
+    for (Student current : students) {
+      if (current.GetName().equals(name) && current.GetSurname().equals(surname)) {
+        removed = true;
+        continue;
+      }
+      b.write(current.ToString());
+      b.newLine();
+    }
+
+    b.close();
+    return removed;
+  }
 }
